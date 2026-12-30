@@ -1,0 +1,12 @@
+switch	default	alternatives	place in the paper	why the default
+first_paid_round, last_paid_round	1, 20	-	arXiv 2.1; newer 2.1 (a practice round, then 20 paid rounds)	stated
+completers_only	true	false	newer 2.5 (208 participants completing 20 paid rounds each)	stated
+repeat_prefix_chars	30	any length	newer, appendix Table A.2 note (repeated image/text-prefix records excluded); length not stated	past the first few words, so a shared prefix on the same image is a resubmission
+repeat_keep	first	last; none (both records of a pair dropped)	not stated; newer, appendix Table A.2: four records excluded and four ChatGPT slots missing, which fits either four later records or two pairs	the later record is the repeat
+length_unit	codepoints	utf16	newer 3.1 (characters, including spaces and punctuation)	differs only for characters such as emoji
+strip_whitespace	false	true	not stated	the paper counts spaces
+mean_level	captions	participants	arXiv 3.1.1 and Figure 1; newer Figure 1 and Table A.4	both versions report caption-level means
+ttest	welch	student	arXiv 3.1.1 (two-sided test of means)	no assumption of equal spreads; cannot change p < 0.0001 at about 4,000 captions
+sd_base	human_arm	all_captions	arXiv page 3 (27.8 percent of a standard deviation), base not stated	the newer version scales effects by the spread in the human-assignment arm
+female_value, older_than, experienced_threshold, prior_captioning_yes	Female, 35, 452, yes	-	newer 2.5 and Table A.3	stated
+OLS standard errors	clustered by participant, CR1	-	newer 2.5 and Table A.4	stated

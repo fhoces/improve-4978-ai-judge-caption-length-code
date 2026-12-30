@@ -1,0 +1,11 @@
+quantity	printed	digits_rule	place
+mean_human	229	round to whole characters	arXiv version 1, section 3.1.1, page 9; Figure 1(a)
+mean_chatgpt	251	round to whole characters	arXiv version 1, section 3.1.1, page 9; Figure 1(a)
+ttest_p	< 0.0001	below 0.0001	arXiv version 1, section 3.1.1, page 9
+effect_in_sd	0.278	round to 0.278	arXiv version 1, introduction, page 3 (27.8 percent of a standard deviation)
+ols_unadjusted	21.89	round to 2 decimals	newer version, appendix Table A.4
+ols_unadjusted_se	9.04	round to 2 decimals	newer version, appendix Table A.4
+ols_adjusted	21.76	round to 2 decimals	newer version, appendix Table A.4
+ols_adjusted_se	8.82	round to 2 decimals	newer version, appendix Table A.4
+captions	4156	exact	newer version, appendix Table A.2 note and Table A.4
+participants	208	exact	both versions, section 2.1

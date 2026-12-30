@@ -1,0 +1,90 @@
+FROZEN NOTE, study 4978, "When an AI Judges Your Work: The Hidden Costs of Algorithmic Assessment" (Almog, Lippman and Martin, 2026)
+Clock (from the command date, as printed): Tue Dec 29 16:55:25 PST 2026
+Written before any code of ours exists and before any number of ours was computed.
+
+ROUTE
+Route 3: key data private (the authors' experiment records; no package, no supplement address found in 10 requests on
+29 December 2026, see log/search-log.tsv), method described in detail. Code of ours from the paper, tested on made-up
+records only. Level sought: 4, mark "our code, never run on the authors' data". No match test is possible: there is no
+data of the authors to run on. Printed targets go in test/targets.tsv only, for a reader who holds the real records.
+
+MAIN NUMBER AND ITS PLACE
+- arXiv version 1 (the version scored), section 3.1.1, page 9, and Figure 1(a): average caption length 229 characters
+  when evaluated by a human, 251 when evaluated by ChatGPT; two-sided test of means, p < 0.0001.
+- Same version, introduction, page 3: the AI evaluator raises output quantity (caption length) by 27.8% of a standard deviation.
+- Newer version (December 2026, author's site), section 3 and appendix Table A.4: ChatGPT minus human, length in characters,
+  unadjusted 21.89 (participant-clustered SE 9.04), adjusted 21.76 (8.82), 4,156 captions; ordinary p = 0.014.
+  Adjusted = image fixed effects and four background controls (female, older than 35, prior paid captioning task,
+  experienced Prolific user = at least 452 approved submissions), section 2.5.
+
+MATCH RULE (for a reader who runs this on the real records; not applied here)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a
+wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. For a coefficient, its
+standard error is reported beside it. The arm means (229, 251) have three digits and the 4 percent band (about 9 characters)
+would pass a swap of a few characters only; the difference 21.89 lies within 4 percent of a wrong variant that differs by
+less than 0.9 characters, so it must round to the printed digits (21.89, 21.76).
+
+INPUTS (what the code expects; the authors' records are private)
+- captions file, one row per submission of the experiment webpage: participant_id, round (0 = practice, 1 to 20 = paid),
+  image_id, caption (the text as submitted), time_seconds (may be blank), pasted (0/1), erasures, submitted_at.
+- participants file, one row per participant: participant_id, assigned_evaluator (human or chatgpt), gender, age,
+  prior_captioning (yes/no), approved_submissions.
+- Made-up versions of both, from code/make_fake.py with a fixed seed. Their layout is ours; the paper describes the content
+  (newer version 2.1, 2.5, Table A.2, Table A.3; arXiv 2.1), not the file layout. Sizes from the paper's design: 103 human and
+  105 ChatGPT participants, 20 paid rounds each, a practice round, 4 repeated image/text-prefix records in the ChatGPT arm,
+  4 and 8 blank times. The made-up files carry no printed result: the generator's shift between arms and its spreads are
+  arbitrary numbers of ours, not the paper's.
+
+STEPS (enough for a stranger to compute the same number without our code)
+1. Keep paid rounds only (round 1 to 20); the practice round does not count (arXiv 2.1, newer 2.1).
+2. Keep participants who completed the 20 paid rounds (newer 2.5: "208 participants completing 20 paid rounds each").
+3. Drop repeated image/text-prefix records (newer, Table A.2 note: four excluded, 4,156 remain): within a participant, a
+   record whose image was already shown in an earlier paid round AND whose caption starts with the same first P characters
+   as that earlier caption. The later record is dropped; its round stays empty.
+4. Length = number of characters of the caption, including spaces and punctuation (newer 3.1).
+5. Mean length by arm over captions (both versions: caption-level means, Figure 1 of each; Table A.4 unadjusted entry is
+   the caption-level difference). ChatGPT minus human.
+6. Two-sided test of means at caption level (arXiv 3.1.1).
+7. OLS of length on a ChatGPT indicator, standard errors clustered by participant (CR1): unadjusted, and adjusted with image
+   fixed effects and the four controls (newer 2.5, Table A.4).
+8. Effect in standard deviations: unadjusted difference divided by a standard deviation of caption length (arXiv page 3).
+
+CHOICES THE PAPER LEAVES OPEN (each a named switch in code/settings.toml; option chosen and why)
+- ttest: "welch" (default) or "student". The paper says only "two-sided test of means". Welch assumes nothing about equal
+  spreads. Both give p < 0.0001 at about 4,000 captions with any real gap, so the choice cannot change the printed claim.
+- repeat_prefix_chars P: 30 (default). The paper names "text-prefix" without a length. 30 characters is past the first few
+  words, so two captions of the same image that share it are a resubmission, not a coincidence.
+- repeat_keep: "first" (default). The later record is the repeat.
+- length_unit: "codepoints" (default) or "utf16" (a JavaScript character counter counts UTF-16 units; differs only for
+  characters outside the basic plane, such as emoji). The paper says "characters".
+- strip_whitespace: false (default). The paper counts spaces; trimming is not mentioned.
+- mean_level: "captions" (default; what both versions report) or "participants" (diagnostic only).
+- sd_base: "human_arm" (default) or "all_captions". The arXiv text does not say which standard deviation; the newer version
+  scales effects by the standard deviation across captions in the human-assignment arm (section on grades), so that is used.
+- completers_only: true (default). Newer 2.5.
+- experienced_threshold: 452 approved submissions (newer, section 2.5, page 9 to 10), a rule of the paper.
+- older_than: 35 (newer 2.5 and Table A.3).
+- female: gender equal to "Female" (Table A.3).
+
+TESTS THAT MUST FAIL (planted errors, each run on a copy of code/ and shown to fail before the build ends)
+1. Arms swapped (ChatGPT indicator built from the human label).
+2. A non-completer kept (step 2 skipped).
+3. A repeated record kept (step 3 skipped).
+4. Length counted in words, not characters.
+5. Mean over participants instead of over captions (the paper's means are over captions).
+6. Practice round kept.
+7. Standard errors clustered by caption instead of by participant.
+The tests compare our code with (a) a small hand-made set of records whose answers are worked out by hand in the test file,
+and (b) a separate, plain implementation in test/ written from this note, on the made-up records.
+
+WHAT I HAD SEEN OF THE RESULT
+Only the printed numbers above (229, 251, 27.8%, 21.89, 21.76, 9.04, 8.82, 4,156) in the paper texts. No data of the
+authors exists here; no number of ours exists yet.
+
+ADDED AFTERWARDS (Tue Dec 29 17:00:58 PST 2026)
+- No frozen choice changed. Two code changes after the first test runs, both on made-up records only: (1) completion is now tested as "all paid rounds 1 to 20 present" instead of "exactly 20 distinct rounds", so that the planted error "practice round kept" fails on wrong numbers and not by a crash; same rule, same results on the made-up records. (2) the generator now writes captions of exactly the drawn length (it fell short, leaving 119 captions under 150 characters against seven outside the range in the paper; now 9).
+- The launch message listed "a mean over texts instead of workers when the paper says workers". Both versions report caption-level means, so the planted error is the reverse: a mean over participants.
+
+ADDED BY THE SECOND CHECK (Tue Dec 29 17:10:53 PST 2026)
+- No frozen choice changed; defaults unchanged. New switch value repeat_keep = "none" (both records of a repeated pair dropped), a reading the Table A.2 note also allows (four excluded records, four empty ChatGPT slots: four later records or two pairs). Diagnostic only.
+- Tests added: edge records (repeat key by participant and image, completion as all rounds present, the four controls at their cut-offs) and twelve more planted errors in test/plant_errors.py.

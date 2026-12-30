@@ -1,0 +1,13 @@
+n	place	address	result
+1	GitHub repositories	gh search repos "Algorithmic Assessment"	20 results, none of the study
+2	GitHub repositories	gh search repos "AI judges your work"	0 results
+3	GitHub code	gh search code four_model_score_means (a file the newer version names)	0 results
+4	DataCite	tools/datacite_search.py (title words, authors, DOI)	0 candidates
+5	Zenodo	https://zenodo.org/api/records (loose title words)	nothing of the study
+6	Zenodo	https://zenodo.org/api/records (exact titles, both versions)	0 results
+7	Author site	https://martinonline.org/daniel/publications.html	paper and online appendix only
+8	Author site	https://sites.google.com/view/davidalmog/research	links the newer paper only
+9	Crossref	https://api.crossref.org/works?query.title=Behavioral Responses to Algorithmic Assessment	no record of the study
+10	Author site	https://martinonline.org/daniel/files/AI_Judges_Work_20261206/Supplementary/ (guessed folder, HEAD)	refused 403, as the folder above it
+-	OSF	https://osf.io/search?q=When%20an%20AI%20Judges%20Your%20Work	not tried: OSF refuses this network; for the browser
+-	Harvard Dataverse	https://dataverse.harvard.edu	not tried: down until about 4 January 2027

@@ -1,0 +1,6 @@
+Made-up records: these checks test the code, not the paper.
+passed	unadjusted OLS coefficient equals the difference of caption means (mean_level captions only)	8.11560160824155	8.115601608241263
+passed	captions by arm add up to all captions	4156	4156
+passed	no participant has more captions than paid rounds	20	20
+passed	every kept caption has a length	4156	4156
+passed	each participant in one arm only	1	1

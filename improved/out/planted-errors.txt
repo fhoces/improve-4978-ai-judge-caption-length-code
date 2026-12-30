@@ -1,0 +1,21 @@
+clean code: tests pass
+caught  arms swapped: 13 failing tests, first: hand: human mean: got 60.000000, want 25.000000
+caught  a non-completer kept: 20 failing tests, first: hand: ChatGPT mean: got 83.333333, want 60.000000
+caught  a repeated record kept: 14 failing tests, first: hand: ChatGPT mean: got 66.666667, want 60.000000
+caught  length counted in words: 16 failing tests, first: hand: human mean: got 3.750000, want 25.000000
+caught  mean over participants, not captions: 5 failing tests, first: hand: ChatGPT mean: got 56.666667, want 60.000000
+caught  practice round kept: 17 failing tests, first: hand: human mean: got 116.666667, want 25.000000
+caught  clustered by caption, not participant: 2 failing tests, first: made-up: ols_unadjusted_se: got 1.898994, want 5.208782
+caught  check: repeat rule keeps the later record: 11 failing tests, first: hand: ChatGPT mean: got 72.000000, want 60.000000
+caught  check: captions outside 150-400 dropped (the paper keeps them): 17 failing tests, first: hand records: the code stopped (ValueError: zero-size array to reduction operation maximum which has no identity)
+caught  check: experienced coded as more than 452 (paper: at least 452): 2 failing tests, first: edge: E2 experienced: got 0.000000, want 1.000000
+caught  check: older coded as 35 or more (paper: older than 35): 3 failing tests, first: edge: E1 older35: got 1.000000, want 0.000000
+caught  check: female coded as not Male: 1 failing tests, first: edge: E2 female: got 1.000000, want 0.000000
+caught  check: SD base switched to all captions: 2 failing tests, first: made-up: sd_used: got 61.334730, want 61.282042
+caught  check: fixed effects by round instead of image: 2 failing tests, first: made-up: ols_adjusted: got 8.492270, want 8.496962
+caught  check: controls of the wrong participant (participants file shifted by one row): 9 failing tests, first: edge: E1 female: got 0.000000, want 1.000000
+caught  check: repeat key ignores the participant: 2 failing tests, first: edge: kept captions: got 5.000000, want 6.000000
+caught  check: repeat key ignores the image: 2 failing tests, first: edge: kept captions: got 5.000000, want 6.000000
+caught  check: Student test in place of the frozen Welch: 1 failing tests, first: made-up: ttest_t: got 4.273721, want 4.273632
+caught  check: completion as at least 20 paid records, not all rounds 1 to 20: 2 failing tests, first: edge: kept captions: got 8.000000, want 6.000000
+every planted error fails the tests

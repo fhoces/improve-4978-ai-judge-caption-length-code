@@ -1,0 +1,6 @@
+file	address	date	sha256	note
+made-up/captions.csv	made by code/make_fake.py, seed 20241108	2026-12-29	fa124c04828761008dcb63d2b2c4c6c5adea46e685d19aee11675c73dd57eeb8	made-up records, not the authors data
+made-up/participants.csv	made by code/make_fake.py, seed 20241108	2026-12-29	81cce596eb503126817663b19bc6ce55de7f7220556183a8e84926d2d02f618a	made-up records, not the authors data
+paper, arXiv version 1	https://arxiv.org/abs/2603.02076	2026-12-21	6e203a6bec0df13844fd86df82fce2995645edba4cf4fcdba2864e0c99557ea8	read only, not used by the code
+newer version, main.pdf	https://martinonline.org/daniel/files/AI_Judges_Work_20261206/main.pdf	2026-12-24	87bce82ccedb08a540f586f1c66a9a2feb0594603f31b357e00106b7f409c62d	read only, not used by the code
+newer version, appendix.pdf	https://martinonline.org/daniel/files/AI_Judges_Work_20261206/appendix.pdf	2026-12-24	953185f9070e9cd60f3d128526d0fd1c12fb75289252a682e1e7c51576877d45	read only, not used by the code

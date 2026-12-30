@@ -1,0 +1,17 @@
+quantity	value
+note	made-up records: these numbers mean nothing
+mean_human	267.019417
+mean_chatgpt	275.135019
+difference	8.115602
+ttest_t	4.273632
+ttest_p	0.000020
+sd_used	61.282042
+effect_in_sd	0.132430
+ols_unadjusted	8.115602
+ols_unadjusted_se	5.208782
+ols_unadjusted_p	0.119219
+ols_adjusted	8.496962
+ols_adjusted_se	4.965672
+ols_adjusted_p	0.087055
+captions	4156
+participants	208

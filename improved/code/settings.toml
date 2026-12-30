@@ -1,0 +1,34 @@
+# Every choice the paper leaves open, as a named switch, with its place in the paper.
+# "arXiv" = version 1 (January 2026, the version scored); "newer" = the December 2026 version on an author's site.
+
+[sample]
+# Paid rounds are 1 to 20; round 0 is the practice round (arXiv 2.1; newer 2.1).
+first_paid_round = 1
+last_paid_round = 20
+# Keep only participants who completed the 20 paid rounds (newer 2.5).
+completers_only = true
+# Repeated image/text-prefix records are dropped (newer, appendix Table A.2 note). The prefix length is not stated.
+repeat_prefix_chars = 30
+# Which record of a repeated pair is kept: "first" (the earlier round), "last", or "none" (both records dropped).
+repeat_keep = "first"
+
+[length]
+# Characters, including spaces and punctuation (newer 3.1). "codepoints" or "utf16" (what a JavaScript counter shows).
+length_unit = "codepoints"
+# Trim leading and trailing spaces before counting. Not mentioned in the paper.
+strip_whitespace = false
+
+[estimates]
+# Level of the arm means: "captions" (both versions) or "participants" (diagnostic only).
+mean_level = "captions"
+# Two-sided test of means (arXiv 3.1.1): "welch" or "student".
+ttest = "welch"
+# Standard deviation for the effect in standard deviations (arXiv page 3): "human_arm" or "all_captions".
+sd_base = "human_arm"
+
+[controls]
+# The four background controls of newer 2.5 and Table A.3.
+female_value = "Female"
+older_than = 35
+experienced_threshold = 452
+prior_captioning_yes = "yes"
