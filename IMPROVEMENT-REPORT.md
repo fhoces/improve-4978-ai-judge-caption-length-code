@@ -5,8 +5,8 @@
 | Study | When an AI Judges Your Work: The Hidden Costs of Algorithmic Assessment |
 | Authors | David Almog, Lucas Lippman and Daniel Martin, 2026 |
 | Version used | arXiv version 1 (January 2026), https://arxiv.org/abs/2603.02076; also the newer version of December 2026 on an author's site, "When an AI Judges Your Work: Behavioral Responses to Algorithmic Assessment", https://martinonline.org/daniel/files/AI_Judges_Work_20261206/main.pdf, with its online appendix |
-| Census score before | 3 of 7: method described in detail; no code or data published that can be reached |
-| Census score after | 4 of 7: code of ours, written from the paper, from the experiment records to the main number; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published that can be reached |
+| Census score after | 3 of 6: code of ours, written from the paper, from the experiment records to the main number; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus (build, and a second check by a separate agent that did not build it), under the census project's improvement protocol |
 | Cost | 5.79 dollars at API list prices: 2.77 for the searches, the code and its checks and 3.02 for the second check and this repository |
