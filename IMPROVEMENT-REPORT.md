@@ -61,3 +61,7 @@ Python 3.11 or later with numpy 1.26, pandas 2.2, scipy 1.13 and statsmodels 0.1
 - `log/`: the note written before any result, and the search record.
 - `inputs/SOURCES.tsv`: the made-up files (made again by the generator, not kept here) and the paper's addresses.
 - `IMPROVEMENT-REPORT.md` (this file) and `README.md` at the top; everything else is in `improved/`.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 3 of 6, does not change.
